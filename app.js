@@ -1447,7 +1447,13 @@ mongoose.connection.once('open', async function () {
 
     serverReady = true;
     console.log('Startup sequence completed - server is now accepting all requests');
-
+    app.get("/ping", (req, res) => {
+  res.json({
+    success: true,
+    message: "Server is alive",
+    timestamp: new Date().toISOString()
+  });
+});
     app.listen(PORT, function () {
       console.log('Marketing poster generator (image only) running on port ' + PORT + ' | Domain: https://' + DOMAIN);
     });
